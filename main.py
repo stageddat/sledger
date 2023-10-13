@@ -11,7 +11,7 @@ async def on_ready():
     await bot.change_presence(activity=discord.Game(name="with eggs"))
     bot.add_view(InfoView())
     bot.add_view(verifybutton())
-    dailyfact.start()  # This is where we start the loop
+    dailyfact.start()
 
 
 @bot.event

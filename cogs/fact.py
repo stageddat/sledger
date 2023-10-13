@@ -112,7 +112,7 @@ def get_randomdogfact():
 
 
 # DAILY RANDOM FACT HERE
-factday = 'Sledger/fact_number.txt'
+factday = 'fact_number.txt'
 last_sent = None
 
 

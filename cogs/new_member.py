@@ -29,13 +29,13 @@ async def on_member_join(member):
     background = Editor(Canvas((900, 270), "#23272a"))
     # profile = Editor("pfp.png").resize((200, 200)).circle_image()
     if member.avatar is None:
-        avatar_path = 'Sledger/img/defaultpfp.png'
+        avatar_path = '/img/defaultpfp.png'
     else:
         avatar_url = str(member.avatar.url)
         response = requests.get(avatar_url)
-        with open('Sledger/img/pfp.png', 'wb') as file:
+        with open('/img/pfp.png', 'wb') as file:
             file.write(response.content)
-        avatar_path = 'Sledger/img/pfp.png'
+        avatar_path = '/img/pfp.png'
     
     profile = Editor(avatar_path).resize((200, 200)).circle_image()
 
@@ -47,7 +47,7 @@ async def on_member_join(member):
 
     card_left_shape = [(0, 0), (0, 270), (330, 270), (260, 0)]
 
-    custom_background = Editor("Sledger/img/background.png")#.resize((600, 200))
+    custom_background = Editor("/img/background.png")#.resize((600, 200))
     background.paste(custom_background, (250, 0))
     background.polygon(card_left_shape, "#2C2F33")
     background.rectangle((350,175),width=500, height=3, fill="white", radius=20)
@@ -74,11 +74,11 @@ async def on_member_join(member):
         align="center",
     )
 
-    background.save("Sledger/img/welcome.png")
-    await channel.send(file=discord.File('Sledger/img/welcome.png'))
+    background.save("/img/welcome.png")
+    await channel.send(file=discord.File('/img/welcome.png'))
     try:
         dm = await member.create_dm()
-        await dm.send(content=f"## Welcome {member.mention} to the **Official BestGamez Discord server**!\nThank you for joining and we hope you enjoy your stay.\nBefore start chatting, please keep a few things in mind:\n\n- Respect the server rules: <#934367707212677150>\n- Verify before chatting: <#1147839409278963794>\n- Looking for server information? Find  it here: <#1141740532553502720>!\n- Need help? Open ticket now: <#1136261793535246446>", file=discord.File('Sledger/img/welcome.png'), view=frombest())
+        await dm.send(content=f"## Welcome {member.mention} to the **Official BestGamez Discord server**!\nThank you for joining and we hope you enjoy your stay.\nBefore start chatting, please keep a few things in mind:\n\n- Respect the server rules: <#934367707212677150>\n- Verify before chatting: <#1147839409278963794>\n- Looking for server information? Find  it here: <#1141740532553502720>!\n- Need help? Open ticket now: <#1136261793535246446>", file=discord.File('/img/welcome.png'), view=frombest())
     except discord.Forbidden:
         await logchannel.send(content=f"Failed send welcome message to {member.mention}")
 

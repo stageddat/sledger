@@ -39,7 +39,7 @@ class InfoView(discord.ui.View):
     )
     async def select_callback(self, select, interaction):
         if select.values[0] == "Rules information":
-            with open('Sledger/embeds/rules.json', 'r', encoding='utf-8') as f:
+            with open('embeds/rules.json', 'r', encoding='utf-8') as f:
                 rules_data = json.load(f)
             embed_list = []
             for embed_data in rules_data['embeds']:
@@ -52,14 +52,14 @@ class InfoView(discord.ui.View):
             if verified_role in interaction.user.roles:
                 await interaction.response.send_message("Sorry, you already verified!", ephemeral=True)
             else:
-                with open('Sledger/embeds/verification.json', 'r', encoding='utf-8') as f:
+                with open('embeds/verification.json', 'r', encoding='utf-8') as f:
                     verification_data = json.load(f)
                 verification_data['embeds'][0]['description'] = verification_data['embeds'][0]['description']
                 verification_embed = discord.Embed.from_dict(verification_data['embeds'][0])
                 await interaction.response.send_message(embed=verification_embed, ephemeral=True)
 
         elif select.values[0] == "Channels information":
-            with open('Sledger/embeds/channels1.json', 'r', encoding='utf-8') as f:
+            with open('embeds/channels1.json', 'r', encoding='utf-8') as f:
                 channels_data1 = json.load(f)
             embed_list1 = []
             for embed_data in channels_data1['embeds']:
@@ -67,7 +67,7 @@ class InfoView(discord.ui.View):
                 embed_list1.append(embed)
             await interaction.response.send_message(embeds=embed_list1, ephemeral=True)
 
-            # with open('Sledger/embeds/channels2.json', 'r', encoding='utf-8') as f:
+            # with open('embeds/channels2.json', 'r', encoding='utf-8') as f:
             #     channels_data2 = json.load(f)
             # embed_list2 = []
             # for embed_data in channels_data2['embeds']:
@@ -76,20 +76,20 @@ class InfoView(discord.ui.View):
             # await interaction.followup.send(embeds=embed_list2, ephemeral=True)
             
         elif select.values[0] == "Roles information":
-            with open('Sledger/embeds/roles.json', 'r', encoding='utf-8') as f:
+            with open('embeds/roles.json', 'r', encoding='utf-8') as f:
                 roles_data = json.load(f)
             roles_data['embeds'][0]['description'] = roles_data['embeds'][0]['description']
             roles_embed = discord.Embed.from_dict(roles_data['embeds'][0])
             await interaction.response.send_message(embed=roles_embed, ephemeral=True)
 
         elif select.values[0] == "Social links":
-            with open('Sledger/embeds/social.json', 'r', encoding='utf-8') as f:
+            with open('embeds/social.json', 'r', encoding='utf-8') as f:
                 social_data = json.load(f)
             social_data['embeds'][0]['description'] = social_data['embeds'][0]['description']
             social_embed = discord.Embed.from_dict(social_data['embeds'][0])
             await interaction.response.send_message(embed=social_embed, ephemeral=True)
         elif select.values[0] == "Report system":
-            with open('Sledger/embeds/report.json', 'r', encoding='utf-8') as f:
+            with open('embeds/report.json', 'r', encoding='utf-8') as f:
                 report_data = json.load(f)
             report_data['embeds'][0]['description'] = report_data['embeds'][0]['description']
             report_embed = discord.Embed.from_dict(report_data['embeds'][0])
@@ -103,7 +103,7 @@ async def infomenu(ctx):
         await ctx.respond("You are not allowed to use this command.")
         return
 
-    with open('Sledger/embeds/general.json', 'r', encoding='utf-8') as f:
+    with open('embeds/general.json', 'r', encoding='utf-8') as f:
         general_data = json.load(f)
 
     embed_data = general_data['embeds'][0]
