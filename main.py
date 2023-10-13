@@ -26,4 +26,4 @@ async def on_message(message):
 
     await bot.process_commands(message)
 
-bot.run("MTEzMjkxMTA3ODQ3NzY3MjU1OQ.GYjaTT.aa48JlV8XdNArPhrB-zV4swQiRFrmxNQSlVixM")
+bot.run("TOKEN")
