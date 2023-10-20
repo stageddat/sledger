@@ -1,6 +1,5 @@
 from config import *
 from cogs.verification import *
-from cogs.infomenu import *
 from cogs.new_member import *
 from cogs.small_com import *
 from cogs.fact import *
@@ -9,7 +8,6 @@ from cogs.fact import *
 async def on_ready():
     print(f"{bot.user} in not dead lol!")
     await bot.change_presence(activity=discord.Game(name="with eggs"))
-    bot.add_view(InfoView())
     bot.add_view(verifybutton())
     dailyfact.start()
 
