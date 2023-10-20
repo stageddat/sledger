@@ -13,6 +13,7 @@ async def kill(ctx):
 async def myid(ctx):
     await ctx.response.send_message(f"You discord user ID is: `{ctx.author.id}`",ephemeral=True)
     print(f"{ctx.author} used :O")
+    
 @bot.command()
 async def slowmode(ctx, seconds: int):
     if ctx.author.id not in admins:

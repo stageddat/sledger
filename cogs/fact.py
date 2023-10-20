@@ -112,7 +112,6 @@ def get_randomdogfact():
 
 
 # DAILY RANDOM FACT HERE
-factday = 'fact_number.txt'
 last_sent = None
 
 
