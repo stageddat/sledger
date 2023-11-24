@@ -1,10 +1,17 @@
 from config import *
 
-@bot.event
+class new_member(commands.Cog):
+    def __init__(self, bot):
+        self.bot = bot
+        
+@discord.Cog.listener()
 async def on_member_join(member):
     await assign_roles(member)
     await create_welcome_card(member)
     await send_welcome_message(member)
+
+def setup(bot):
+    bot.add_cog(new_member(bot))
 
 async def assign_roles(member):
     log_channel = bot.get_channel(log_channel_id)

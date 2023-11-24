@@ -1,64 +1,69 @@
 from config import *
 
-@bot.slash_command(name = "randomfact", description = "Get random fact")
-async def randomfact(ctx):
-    fact = get_randomfact()
-    print(f'Random fact: {fact}')
-    randomfact_embed = discord.Embed(
-        title="Random fact",
-        description=f"{fact}",
-        colour=discord.Colour(int("6692d7", 16))
-    )
-    #randomfact_embed.set_thumbnail(url="https://cdn-icons-png.flaticon.com/512/7159/7159352.png")
+class fact(commands.Cog):
+    def __init__(self, bot):
+        self.bot = bot
+            
+    @discord.slash_command(name = "randomfact", description = "Get random fact")
+    async def randomfact(self, ctx):
+        fact = get_randomfact()
+        print(f'Random fact: {fact}')
+        randomfact_embed = discord.Embed(
+            title="Random fact",
+            description=f"{fact}",
+            colour=discord.Colour(int("6692d7", 16))
+        )
 
-    await ctx.respond(embed=randomfact_embed)
+        await ctx.respond(embed=randomfact_embed)
 
-@bot.slash_command(name = "fact", description = "Get random fact")
-async def fact(ctx):
-    fact = get_randomfact()
-    print(f'Random fact: {fact}')
-    randomfact_embed = discord.Embed(
-        title="Random fact",
-        description=f"{fact}",
-        colour=discord.Colour(int("6692d7", 16))
-    )
-    randomfact_embed.set_thumbnail(url="https://cdn-icons-png.flaticon.com/512/7159/7159352.png")
+    @discord.slash_command(name = "fact", description = "Get random fact")
+    async def fact(self, ctx):
+        fact = get_randomfact()
+        print(f'Random fact: {fact}')
+        randomfact_embed = discord.Embed(
+            title="Random fact",
+            description=f"{fact}",
+            colour=discord.Colour(int("6692d7", 16))
+        )
+        randomfact_embed.set_thumbnail(url="https://cdn-icons-png.flaticon.com/512/7159/7159352.png")
 
-    await ctx.respond(embed=randomfact_embed)
-@bot.slash_command(name = "catfact", description = "Get random cat fact 😺")
-async def catfact(ctx):
-    catfact = get_randomcatfact()
-    print(f'Random cat fact: {catfact}')
-    randomcatfact_embed = discord.Embed(
-        title="Random cat fact 😺",
-        description=f"{catfact}",
-        colour=discord.Colour(int("ffcc00", 16))
-    )
-    #randomcatfact_embed.set_thumbnail(url="https://openseauserdata.com/files/eecac4b226a366159645ed6830cda066.png")
+        await ctx.respond(embed=randomfact_embed)
+    @discord.slash_command(name = "catfact", description = "Get random cat fact 😺")
+    async def catfact(self, ctx):
+        catfact = get_randomcatfact()
+        print(f'Random cat fact: {catfact}')
+        randomcatfact_embed = discord.Embed(
+            title="Random cat fact 😺",
+            description=f"{catfact}",
+            colour=discord.Colour(int("ffcc00", 16))
+        )
 
-    await ctx.respond(embed=randomcatfact_embed)
+        await ctx.respond(embed=randomcatfact_embed)
 
-@bot.slash_command(name = "dogfact", description = "Get random dog fact 🐶")
-async def dogfact(ctx):
-    dogfact = get_randomdogfact()
-    print(f'Random dog fact: {dogfact}')
-    randomdogfact_embed = discord.Embed(
-        title="Random dog fact 🐶",
-        description=f"{dogfact}",
-        colour=discord.Colour(int("964B00", 16))
-    )
-    #randomdogfact_embed.set_thumbnail(url="https://static.vecteezy.com/system/resources/previews/027/517/775/original/pixel-art-shiba-dog-head-icon-png.png")
+    @discord.slash_command(name = "dogfact", description = "Get random dog fact 🐶")
+    async def dogfact(self, ctx):
+        dogfact = get_randomdogfact()
+        print(f'Random dog fact: {dogfact}')
+        randomdogfact_embed = discord.Embed(
+            title="Random dog fact 🐶",
+            description=f"{dogfact}",
+            colour=discord.Colour(int("964B00", 16))
+        )
 
-    await ctx.respond(embed=randomdogfact_embed)
+        await ctx.respond(embed=randomdogfact_embed)
 
-@bot.slash_command(name = "help", description = "Random facts help")
-async def help(ctx):
-    await ctx.respond("# Random facts bot help\n**Commands**\n`/help` (`!facthelp`) --> Show this message\n`/randomfact` or `/fact` (`!randomfact` or `!fact`) --> Send a random fact\n`/catfact` (`!catfact`) --> Send a cat fact\n`/dogfact` (`!dogfact`) --> Send a dog fact\n\nBot developed by <@798463397443403786> and <@756509638169460837>", allowed_mentions=discord.AllowedMentions(users=False))
+    @discord.slash_command(name = "fact_help", description = "Random facts help")
+    async def help(self, ctx):
+        await ctx.respond("# Random facts bot help\n**Commands**\n`/help` --> Show this message\n`/randomfact` or `/fact` --> Send a random fact\n`/catfact` --> Send a cat fact\n`/dogfact` --> Send a dog fact\n\nBot developed by <@798463397443403786> and <@756509638169460837>", allowed_mentions=discord.AllowedMentions(users=False))
 
+    @discord.Cog.listener()
+    async def on_ready(self):
+        dailyfact.start()
+
+def setup(bot):
+    bot.add_cog(fact(bot))
 
 # API REQUEST
-channel = bot.get_channel(934367707212677151)
-
 def get_randomfact():
     url = 'https://uselessfacts.jsph.pl/api/v2/facts/random'
     profanity.load_censor_words()
@@ -113,7 +118,7 @@ def get_randomdogfact():
 
 # DAILY RANDOM FACT HERE
 last_sent = None
-
+channel = bot.get_channel(934367707212677151)
 
 def get_fact_number():
     with open(factday, 'r') as f:
@@ -145,7 +150,6 @@ async def dailyfact():
                     description=f"{fact}",
                     colour=discord.Colour(int("6692d7", 16))
                 )
-                #dailyfact_embed.set_thumbnail(url="https://cdn-icons-png.flaticon.com/512/7159/7159352.png")
 
             elif fact_type == 2:
                 fact = get_randomcatfact()
@@ -155,7 +159,6 @@ async def dailyfact():
                     description=f"{fact}",
                     colour=discord.Colour(int("ffcc00", 16))
                 )
-                #dailyfact_embed.set_thumbnail(url="https://openseauserdata.com/files/eecac4b226a366159645ed6830cda066.png")
             else:
                 fact = get_randomdogfact()
                 print(f'Daily random dog fact: {fact}')
@@ -164,7 +167,6 @@ async def dailyfact():
                     description=f"{fact}",
                     colour=discord.Colour(int("964B00", 16))
                 )
-                #dailyfact_embed.set_thumbnail(url="https://static.vecteezy.com/system/resources/previews/027/517/775/original/pixel-art-shiba-dog-head-icon-png.png")
 
             fact_number = get_fact_number()
             increment_fact_number()
