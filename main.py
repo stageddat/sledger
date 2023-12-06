@@ -35,4 +35,13 @@ async def reload_cog(
     else:
         await ctx.respond("You are not allowed to use this command")
 
+async def keep_alive():
+    while True:
+        cursor = mydb.cursor(buffered=True)
+        cursor.execute("SELECT 1")
+        mydb.commit()
+        cursor.close()
+        await asyncio.sleep(3600)
+
+bot.loop.create_task(keep_alive())
 bot.run("MTEzNDQ5MzAwNDQ1MTgwNzI0Mg.GWlXeE.UZcCm-OwdMInZLueO9L6blNkrFYTQMrFy141eY")
