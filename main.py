@@ -44,4 +44,4 @@ async def keep_alive():
         await asyncio.sleep(3600)
 
 bot.loop.create_task(keep_alive())
-bot.run("MTEzNDQ5MzAwNDQ1MTgwNzI0Mg.GWlXeE.UZcCm-OwdMInZLueO9L6blNkrFYTQMrFy141eY")
+bot.run("MTEzMjkxMTA3ODQ3NzY3MjU1OQ.GYjaTT.aa48JlV8XdNArPhrB-zV4swQiRFrmxNQSlVixM")
