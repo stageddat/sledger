@@ -56,8 +56,8 @@ class fact(commands.Cog):
     async def fact_help(self, ctx):
         await ctx.respond("# Random facts bot help\n**Commands**\n`/help` --> Show this message\n`/randomfact` or `/fact` --> Send a random fact\n`/catfact` --> Send a cat fact\n`/dogfact` --> Send a dog fact\n\nBot developed by <@798463397443403786> and <@756509638169460837>", allowed_mentions=discord.AllowedMentions(users=False))
 
-    @discord.slash_command(name = "change_number", description = "Change the couting number")
-    async def change_number(self, ctx, number: int):
+    @discord.slash_command(name = "change_fact_number", description = "Change the daily fact number")
+    async def change_fact_number(self, ctx, number: int):
         if not any(role.id in [moderator_role, admin_role] for role in ctx.author.roles):
             await ctx.respond("You are not allowed to use this command!", ephemeral=True)
             return

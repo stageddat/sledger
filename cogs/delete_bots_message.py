@@ -5,7 +5,7 @@ class delete_bots_message(commands.Cog):
         self.bot = bot
 
     @discord.Cog.listener()
-    async def on_message(self, message):  # add 'self' as the first argument
+    async def on_message(self, message):
         if message.author.bot:
             return
         if message.channel.id == 935163524899016705:

@@ -33,5 +33,17 @@ class counter(commands.Cog):
             mydb.commit()
             cursor.close()
 
+    @discord.slash_command(name = "change_count", description = "Change the couting number")
+    async def change_count(self, ctx, number: int):
+        if not any(role.id in [moderator_role, admin_role] for role in ctx.author.roles):
+            await ctx.respond("You are not allowed to use this command!", ephemeral=True)
+            return
+        cursor = mydb.cursor()
+        query = "UPDATE server_variables SET counter_number = %s"
+        cursor.execute(query, (number,))
+        mydb.commit()
+        cursor.close()
+        await ctx.respond(f"Couting number set to `{number}`", ephemeral=True)
+
 def setup(bot):
     bot.add_cog(counter(bot))
