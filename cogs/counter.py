@@ -16,18 +16,22 @@ class counter(commands.Cog):
                 await message.delete()
                 return
 
-            with open(counter_data, 'r') as f:
-                data = json.load(f)
+            cursor = mydb.cursor()
+            cursor.execute("SELECT counter_number, last_count_user FROM server_variables")
+            result = cursor.fetchone()
+            counter_number = result[0]
+            last_count_user = result[1]
 
-            if number == data['next_number'] and message.author.id != data['last_user']:
-                data['next_number'] += 1
-                data['last_user'] = message.author.id
+            if number == counter_number and message.author.id != last_count_user:
+                counter_number += 1
+                last_count_user = message.author.id
             else:
                 await message.delete()
                 return
 
-            with open(counter_data, 'w') as f:
-                json.dump(data, f)
+            cursor.execute("UPDATE server_variables SET counter_number = %s, last_count_user = %s", (counter_number, last_count_user))
+            mydb.commit()
+            cursor.close()
 
 def setup(bot):
     bot.add_cog(counter(bot))

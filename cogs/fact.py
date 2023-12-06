@@ -53,8 +53,20 @@ class fact(commands.Cog):
         await ctx.respond(embed=randomdogfact_embed)
 
     @discord.slash_command(name = "fact_help", description = "Random facts help")
-    async def help(self, ctx):
+    async def fact_help(self, ctx):
         await ctx.respond("# Random facts bot help\n**Commands**\n`/help` --> Show this message\n`/randomfact` or `/fact` --> Send a random fact\n`/catfact` --> Send a cat fact\n`/dogfact` --> Send a dog fact\n\nBot developed by <@798463397443403786> and <@756509638169460837>", allowed_mentions=discord.AllowedMentions(users=False))
+
+    @discord.slash_command(name = "change_number", description = "Change the couting number")
+    async def change_number(self, ctx, number: int):
+        if not any(role.id in [moderator_role, admin_role] for role in ctx.author.roles):
+            await ctx.respond("You are not allowed to use this command!", ephemeral=True)
+            return
+        cursor = mydb.cursor()
+        query = "UPDATE server_variables SET fact_day_number = %s"
+        cursor.execute(query, (number,))
+        mydb.commit()
+        cursor.close()
+        await ctx.respond(f"Daily Fact count set to `{number}`", ephemeral=True)
 
     @discord.Cog.listener()
     async def on_ready(self):
@@ -115,28 +127,29 @@ def get_randomdogfact():
         print(f'Can\'t get random dog facts.\nError:`{e}`')
         return None
 
-
 # DAILY RANDOM FACT HERE
 last_sent = None
 channel = bot.get_channel(934367707212677151)
 
 def get_fact_number():
-    with open(factday, 'r') as f:
-        return int(f.read().strip())
-
+    cursor = mydb.cursor()
+    cursor.execute("SELECT fact_day_number FROM server_variables")
+    result = cursor.fetchone()
+    cursor.close()
+    return int(result[0])
+    
 def increment_fact_number():
-    with open(factday, 'r+') as f:
-        fact_number = int(f.read().strip())
-        f.seek(0)
-        f.write(str(fact_number + 1))
-        f.truncate()
+    cursor = mydb.cursor()
+    cursor.execute("UPDATE server_variables SET fact_day_number = fact_day_number + 1")
+    mydb.commit()
+    cursor.close()
 
 @tasks.loop(seconds=1)
 async def dailyfact():
     global last_sent
     now = datetime.now(pytz.utc)
     cest = pytz.timezone('Europe/Madrid')
-    if now.astimezone(cest).hour == 19 and now.astimezone(cest).minute == 00:
+    if now.astimezone(cest).hour == 17 and now.astimezone(cest).minute == 00:
         print("ITS TIME FOR NEW!")
         if last_sent is None or now.date() != last_sent:
             last_sent = now.date()
