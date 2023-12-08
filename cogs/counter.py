@@ -15,7 +15,8 @@ class counter(commands.Cog):
             except ValueError:
                 await message.delete()
                 return
-
+            
+            mydb = get_database_connection()
             cursor = mydb.cursor()
             cursor.execute("SELECT counter_number, last_count_user FROM server_variables")
             result = cursor.fetchone()
@@ -32,17 +33,20 @@ class counter(commands.Cog):
             cursor.execute("UPDATE server_variables SET counter_number = %s, last_count_user = %s", (counter_number, last_count_user))
             mydb.commit()
             cursor.close()
+            mydb.close()
 
     @discord.slash_command(name = "change_count", description = "Change the couting number")
     async def change_count(self, ctx, number: int):
         if not any(role.id in [moderator_role, admin_role] for role in ctx.author.roles):
             await ctx.respond("You are not allowed to use this command!", ephemeral=True)
             return
+        mydb = get_database_connection()
         cursor = mydb.cursor()
         query = "UPDATE server_variables SET counter_number = %s"
         cursor.execute(query, (number,))
         mydb.commit()
         cursor.close()
+        mydb.close()
         await ctx.respond(f"Couting number set to `{number}`", ephemeral=True)
 
 def setup(bot):

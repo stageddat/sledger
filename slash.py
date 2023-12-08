@@ -1,5 +1,6 @@
 import discord
 from discord.ext import commands
+from discord.ext.pages import Paginator, Page
 
 bot = discord.Bot()
 intents = discord.Intents.all()
@@ -11,6 +12,6 @@ bot = commands.Bot(command_prefix="a!", intents=intents)
 
 @bot.slash_command(name="hi")
 async def hi(ctx):
-    await ctx.respond("You are not allowed to use this command")
+    await ctx.respond("Hello!", ephemeral=True)
 
 bot.run("MTEzNDQ5MzAwNDQ1MTgwNzI0Mg.GWlXeE.UZcCm-OwdMInZLueO9L6blNkrFYTQMrFy141eY")

@@ -39,6 +39,11 @@ moderator_role = 1110931599471689948
 admin_role = 1150091304831823912
 
 # Database
-mydb = mysql.connector.connect(user='customer_586585_warns', password='a9dwy@8SOuAzy$$rm7hJ',
-                              host='na04-sql.pebblehost.com',
-                              database='customer_586585_warns')
+def get_database_connection():
+    mydb = mysql.connector.connect(
+        user="customer_586585_warns",
+        password="a9dwy@8SOuAzy$$rm7hJ",
+        host="na04-sql.pebblehost.com",
+        database="customer_586585_warns",
+    )
+    return mydb

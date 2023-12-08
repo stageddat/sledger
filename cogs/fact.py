@@ -61,11 +61,13 @@ class fact(commands.Cog):
         if not any(role.id in [moderator_role, admin_role] for role in ctx.author.roles):
             await ctx.respond("You are not allowed to use this command!", ephemeral=True)
             return
+        mydb = get_database_connection()
         cursor = mydb.cursor()
         query = "UPDATE server_variables SET fact_day_number = %s"
         cursor.execute(query, (number,))
         mydb.commit()
         cursor.close()
+        mydb.close()
         await ctx.respond(f"Daily Fact count set to `{number}`", ephemeral=True)
 
     @discord.Cog.listener()
@@ -132,17 +134,21 @@ last_sent = None
 channel = bot.get_channel(934367707212677151)
 
 def get_fact_number():
+    mydb = get_database_connection()
     cursor = mydb.cursor()
     cursor.execute("SELECT fact_day_number FROM server_variables")
     result = cursor.fetchone()
     cursor.close()
+    mydb.close()
     return int(result[0])
     
 def increment_fact_number():
+    mydb = get_database_connection()
     cursor = mydb.cursor()
     cursor.execute("UPDATE server_variables SET fact_day_number = fact_day_number + 1")
     mydb.commit()
     cursor.close()
+    mydb.close()
 
 @tasks.loop(seconds=1)
 async def dailyfact():
