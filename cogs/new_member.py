@@ -36,7 +36,6 @@ class new_member(commands.Cog):
             await log_channel.send(f"<@&1147506414110126190>\nCould not assign all roles to {member} after {max_attempts} attempts")
 
     async def create_welcome_card(self, member):
-
         if member.avatar is None:
             avatar_path = default_pfp
         else:
@@ -46,40 +45,28 @@ class new_member(commands.Cog):
                 file.write(response.content)
             avatar_path = pfp_img
         
-        background = Editor(Canvas((900, 270), "#23272a"))
+        background = Editor(Canvas((900, 240), "#23272a"))
         profile = Editor(avatar_path).resize((200, 200)).circle_image()
-        
-        # Fonts to use with different size
+
         poppins_big = Font.poppins(variant="bold", size=65)
         poppins_mediam = Font.poppins(variant="bold", size=38)
         poppins_thin = Font.poppins(variant="bold", size=18)
 
         card_left_shape = [(0, 0), (0, 270), (330, 270), (260, 0)]
 
+        custom_background = Editor(background_img)
         custom_background = Editor(background_img).resize((900, 506))
-        background.paste(custom_background, (0, -200))
+        background.paste(custom_background, (100, -250))
         background.polygon(card_left_shape, (0, 0, 0, 0))
-        background.rectangle((350,175),width=500, height=3, fill="orange", radius=20)
+        background.rectangle((350,175),width=500, height=3, fill="cyan", radius=20)
 
+        background.paste(profile, (40, 18))
+        background.ellipse((40, 18), 200, 200, outline="cyan", stroke_width=5)
 
-        background.paste(profile, (40, 35))
-        background.ellipse((40, 35), 200, 200, outline="orange", stroke_width=5)
+        background.text((600, 70), "WELCOME", font=poppins_big, color="cyan", align="center")
+        background.text((600, 130), "to BestGamez Discord Server!", font=poppins_mediam, color="cyan", align="center")
 
-        background.text((600, 70), "WELCOME", font=poppins_big, color="orange", align="center")
-        background.text((600, 130),
-            "to BestGamez Discord Server!",
-            font=poppins_mediam,
-            color="orange",
-            align="center",
-        )
-
-        background.text(
-            (600, 190),
-            "THANK YOU FOR JOINING. WE HOPE YOU ENJOY YOUR STAY!",
-            font=poppins_thin,
-            color="orange",
-            align="center",
-        )
+        background.text((600, 190), "THANK YOU FOR JOINING. WE HOPE YOU ENJOY YOUR STAY!", font=poppins_thin, color="cyan", align="center")
 
         background.save(welcome_img)
 
