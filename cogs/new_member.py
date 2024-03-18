@@ -56,17 +56,17 @@ class new_member(commands.Cog):
 
         custom_background = Editor(background_img)
         custom_background = Editor(background_img).resize((900, 506))
-        background.paste(custom_background, (100, -250))
+        background.paste(custom_background, (160, 0))
         background.polygon(card_left_shape, (0, 0, 0, 0))
-        background.rectangle((350,175),width=500, height=3, fill="cyan", radius=20)
+        background.rectangle((350,165),width=500, height=3, fill="white", radius=20)
 
         background.paste(profile, (40, 18))
-        background.ellipse((40, 18), 200, 200, outline="cyan", stroke_width=5)
+        background.ellipse((40, 18), 200, 200, outline="white", stroke_width=5)
 
-        background.text((600, 70), "WELCOME", font=poppins_big, color="cyan", align="center")
-        background.text((600, 130), "to BestGamez Discord Server!", font=poppins_mediam, color="cyan", align="center")
+        background.text((600, 60), "WELCOME", font=poppins_big, color="white", align="center")
+        background.text((600, 120), "to BestGamez Discord Server!", font=poppins_mediam, color="white", align="center")
 
-        background.text((600, 190), "THANK YOU FOR JOINING. WE HOPE YOU ENJOY YOUR STAY!", font=poppins_thin, color="cyan", align="center")
+        background.text((600, 180), "THANK YOU FOR JOINING. WE HOPE YOU ENJOY YOUR STAY!", font=poppins_thin, color="white", align="center")
 
         background.save(welcome_img)
 
