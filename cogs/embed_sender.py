@@ -36,7 +36,7 @@ class embed_sender(commands.Cog):
         
         try:
             if discohook_link:
-                response = requests.get('http://us.pylex.me:8647/getEmbed', params={'url': discohook_link})
+                response = requests.get('http://0.0.0.0:8165/getEmbed', params={'url': discohook_link})
                 data = response.json()
                 with open('embed.json', 'w', encoding='utf-8') as f:
                     json.dump(data, f, ensure_ascii=False)
@@ -80,7 +80,7 @@ class embed_sender(commands.Cog):
             await ctx.respond(f"Failed load embed. Error:```{e}```", ephemeral=True)
 
     @discord.slash_command(name = "send_dm_embed", description = "Send embed in DM")
-    async def dm_sender(self, ctx, user: discord.User, file: discord.Attachment = None, discohook_link: str = None):
+    async def dm_sender(self, ctx: discord.ApplicationContext, user: discord.User, file: discord.Attachment = None, discohook_link: str = None):
         if not any(role.id in [moderator_role, admin_role] for role in ctx.author.roles):
             await ctx.respond("You are not allowed to use this command!", ephemeral=True)
             return
@@ -93,7 +93,7 @@ class embed_sender(commands.Cog):
 
         try:
             if discohook_link:
-                response = requests.get('http://us.pylex.me:8647/getEmbed', params={'url': discohook_link})
+                response = requests.get('http://144.76.143.198:8165/getEmbed', params={'url': discohook_link})
                 data = response.json()
                 with open('embed.json', 'w', encoding='utf-8') as f:
                     json.dump(data, f, ensure_ascii=False)
