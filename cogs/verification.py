@@ -34,6 +34,7 @@ class verification(commands.Cog):
             await ctx.respond("You can't ban a bot", ephemeral=True)
             return
         
+        mydb = pool.get_connection()
         cursor = mydb.cursor()
         cursor.execute("SELECT user_id FROM verification_banned WHERE user_id = %s", (user.id,))
         result = cursor.fetchone()
@@ -41,12 +42,14 @@ class verification(commands.Cog):
         if result is None:
             cursor.execute("INSERT INTO verification_banned (user_id) VALUES (%s)", (user.id,))
             mydb.commit()
+            cursor.close()
+            mydb.close()
             await ctx.respond(f'The user \"{user.mention}\" have been banned from verification.', ephemeral=True)
         else:
             await ctx.respond(f'The user \"{user.mention}\" is already banned from verification.', ephemeral=True)
 
         cursor.close()
-
+        mydb.close()
 
     @discord.slash_command()
     async def unban_verification(self, ctx, user: discord.User):
@@ -58,6 +61,7 @@ class verification(commands.Cog):
             await ctx.respond("You can't unban a bot", ephemeral=True)
             return
         
+        mydb = pool.get_connection()
         cursor = mydb.cursor()
         cursor.execute("SELECT user_id FROM verification_banned WHERE user_id = %s", (user.id,))
         result = cursor.fetchone()
@@ -65,12 +69,14 @@ class verification(commands.Cog):
         if result is not None:
             cursor.execute("DELETE FROM verification_banned WHERE user_id = %s", (user.id,))
             mydb.commit()
+            cursor.close()
+            mydb.close()    
             await ctx.respond(f'The user \"{user.mention}\" have been unbanned from verification.', ephemeral=True)
         else:
             await ctx.respond(f'The user \"{user.mention}\" is not banned from verification.', ephemeral=True)
 
         cursor.close()
-
+        mydb.close()
 
 def setup(bot):
     bot.add_cog(verification(bot))
@@ -82,6 +88,7 @@ class verifybutton(discord.ui.View):
 
     @discord.ui.button(label="", style=discord.ButtonStyle.grey, emoji="<a:Verify:1106081350970265621>", custom_id="verifybutton")
     async def verifybutton(self, button, interaction):
+        mydb = pool.get_connection()
         cursor = mydb.cursor()
         cursor.execute("SELECT user_id FROM verification_banned WHERE user_id = %s", (interaction.user.id,))
         result = cursor.fetchone()
@@ -89,8 +96,12 @@ class verifybutton(discord.ui.View):
         if result is not None:
             await interaction.response.send_message("Sorry, you are banned and can't verify :c", ephemeral=True)
             cursor.close()
+            mydb.close()
             return
         
+        cursor.close()
+        mydb.close()
+
         log_channel = bot.get_channel(990591554827726879)
         member = interaction.user
         verified_role = discord.utils.get(member.guild.roles, id=947097501691936818)

@@ -16,7 +16,7 @@ class counter(commands.Cog):
                 await message.delete()
                 return
             
-            mydb = get_database_connection()
+            mydb = pool.get_connection()
             cursor = mydb.cursor()
             cursor.execute("SELECT counter_number, last_count_user FROM server_variables")
             result = cursor.fetchone()
@@ -40,7 +40,7 @@ class counter(commands.Cog):
         if not any(role.id in [moderator_role, admin_role] for role in ctx.author.roles):
             await ctx.respond("You are not allowed to use this command!", ephemeral=True)
             return
-        mydb = get_database_connection()
+        mydb = pool.get_connection()
         cursor = mydb.cursor()
         query = "UPDATE server_variables SET counter_number = %s"
         cursor.execute(query, (number,))

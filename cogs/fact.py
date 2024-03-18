@@ -61,7 +61,7 @@ class fact(commands.Cog):
         if not any(role.id in [moderator_role, admin_role] for role in ctx.author.roles):
             await ctx.respond("You are not allowed to use this command!", ephemeral=True)
             return
-        mydb = get_database_connection()
+        mydb = pool.get_connection()
         cursor = mydb.cursor()
         query = "UPDATE server_variables SET fact_day_number = %s"
         cursor.execute(query, (number,))
@@ -134,7 +134,7 @@ last_sent = None
 channel = bot.get_channel(934367707212677151)
 
 def get_fact_number():
-    mydb = get_database_connection()
+    mydb = pool.get_connection()
     cursor = mydb.cursor()
     cursor.execute("SELECT fact_day_number FROM server_variables")
     result = cursor.fetchone()
@@ -143,7 +143,7 @@ def get_fact_number():
     return int(result[0])
     
 def increment_fact_number():
-    mydb = get_database_connection()
+    mydb = pool.get_connection()
     cursor = mydb.cursor()
     cursor.execute("UPDATE server_variables SET fact_day_number = fact_day_number + 1")
     mydb.commit()
@@ -156,7 +156,7 @@ async def dailyfact():
     now = datetime.now(pytz.utc)
     cest = pytz.timezone('Europe/Madrid')
     if now.astimezone(cest).hour == 17 and now.astimezone(cest).minute == 00:
-        print("ITS TIME FOR NEW!")
+        # print("ITS TIME FOR NEW!")
         if last_sent is None or now.date() != last_sent:
             last_sent = now.date()
             channel = bot.get_channel(1133869739882586112)
