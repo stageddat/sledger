@@ -30,7 +30,7 @@ async def get_cog_names(ctx: discord.AutocompleteContext):
 @bot.slash_command(name="reload_cog", description="Reload a specific cog")
 async def reload_cog(
     ctx: discord.ApplicationContext,
-    name: discord.Option(str, "Cog name to reload", autocomplete=get_cog_names)
+    name: discord.Option(str, "Cog name to reload", autocomplete=get_cog_names) # type: ignore #
 ):
     if ctx.author.id in admins:
         if name.lower() in cogs:
