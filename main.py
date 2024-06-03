@@ -44,29 +44,5 @@ async def reload_cog(
     else:
         await ctx.respond("You are not allowed to use this command")
 
-# @bot.event
-# async def on_raw_reaction_add(payload):
-#     # Obtén el canal y el mensaje
-#     channel = bot.get_channel(payload.channel_id)
-#     message = await channel.fetch_message(payload.message_id)
-#     guild = bot.get_guild(payload.guild_id)
-#     member = guild.get_member(payload.user_id)
-
-#     if payload.message_id == "x":
-#         if payload.emoji == "x":
-#             role = guild.get_role("your_role_id")
-#             await member.add_roles(role)
-
-# @bot.event
-# async def on_raw_reaction_remove(payload):
-#     # Obtén el canal y el mensaje
-#     channel = bot.get_channel(payload.channel_id)
-#     message = await channel.fetch_message(payload.message_id)
-
-#     # Imprime los detalles
-#     print(f"El usuario con ID {payload.user_id} ha quitado la reacción {payload.emoji} del mensaje con ID {payload.message_id} en el canal con ID {payload.channel_id}.")
-
-
-
 bot.run("MTEzMjkxMTA3ODQ3NzY3MjU1OQ.GYjaTT.aa48JlV8XdNArPhrB-zV4swQiRFrmxNQSlVixM") # sledger
-# bot.run("MTEzNDQ5MzAwNDQ1MTgwNzI0Mg.GWlXeE.UZcCm-OwdMInZLueO9L6blNkrFYTQMrFy141eY")
+#bot.run("MTEzNDQ5MzAwNDQ1MTgwNzI0Mg.Ge5W2R.szdknqFQQFGGTR4YkRPVSzk4lUEHmIW0sTKZ5w")
