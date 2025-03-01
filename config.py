@@ -13,8 +13,6 @@ intents.messages = True
 intents.guild_messages = True
 bot = commands.Bot(command_prefix="a!", intents=intents)
 
-admins = [756509638169460837]
-
 # ROLES
 new_members_roles = [1125431114798989352, 1125430088628961440, 1125420722983018577, 1125524962640408718]
 
