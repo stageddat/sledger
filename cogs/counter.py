@@ -1,13 +1,15 @@
 import json
 import os
+import discord
 from discord.ext import commands
 from src.data.permission import moderator_role, admin_role
 from src.data.channels import counter_channel_id
 from src.data.path import counter_file
+from config import bot
 
 
 class Counter(commands.Cog):
-    def __init__(self, bot):
+    def __init__(self):
         self.bot = bot
 
         if not os.path.exists(counter_file):
@@ -23,7 +25,7 @@ class Counter(commands.Cog):
             json.dump(data, f)
 
     @commands.Cog.listener()
-    async def on_message(self, message):
+    async def on_message(self, message: discord.Message):
         if message.author == self.bot.user:
             return
 
@@ -52,7 +54,7 @@ class Counter(commands.Cog):
     @commands.slash_command(
         name="change_count", description="Change the counting number"
     )
-    async def change_count(self, ctx, number: int):
+    async def change_count(self, ctx: discord.ApplicationContext, number: int):
         if not any(
             role.id in [moderator_role, admin_role] for role in ctx.author.roles
         ):
