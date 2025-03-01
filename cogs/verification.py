@@ -1,5 +1,5 @@
 import discord
-from discord import commands
+from discord.ext import commands
 from config import bot
 from src.data.permission import adminID
 from src.verification.verifyButtonView import verifybutton

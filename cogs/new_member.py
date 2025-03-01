@@ -1,6 +1,6 @@
 import discord
 import requests
-from discord import commands
+from discord.ext import commands
 from easy_pil import Canvas, Editor, Font
 
 from config import bot

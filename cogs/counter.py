@@ -1,5 +1,5 @@
 import discord
-from discord import commands
+from discord.ext import commands
 from src.data.channels import counter_channel_id
 from src.data.permission import moderator_role, admin_role
 from src.data.path import counter_file
