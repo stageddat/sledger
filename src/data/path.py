@@ -1,4 +1,4 @@
-counter_file = "db/factDay.txt"
+counter_file = "db/count.json"
 
 background_img = "db/welcome_img/background.png"
 default_pfp = "db/welcome_img/defaultpfp.png"
