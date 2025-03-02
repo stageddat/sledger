@@ -5,11 +5,9 @@ from discord.ext import commands
 from src.data.permission import moderator_role, admin_role
 from src.data.channels import counter_channel_id
 from src.data.path import counter_file
-from config import bot
-
 
 class Counter(commands.Cog):
-    def __init__(self):
+    def __init__(self, bot):
         self.bot = bot
 
         if not os.path.exists(counter_file):
