@@ -1,5 +1,9 @@
+import os
+from dotenv import load_dotenv
 from config import bot
 import discord
+
+load_dotenv()
 
 cogs = [
     "cogs.fact",
@@ -8,7 +12,7 @@ cogs = [
     "cogs.verification",
     "cogs.counter",
     "cogs.delete_bots_message",
-    "cogs.embed_sender",
+    # "cogs.embed_sender",
 ]
 
 for cog in cogs:
@@ -25,5 +29,8 @@ async def on_ready():
     await bot.change_presence(activity=discord.Game(name="with Cryomancer 🧊"))
 
 
-# bot.run("MTEzMjkxMTA3ODQ3NzY3MjU1OQ.GYjaTT.aa48JlV8XdNArPhrB-zV4swQiRFrmxNQSlVixM")  # sledger
-bot.run("MTEzNDQ5MzAwNDQ1MTgwNzI0Mg.GWlXeE.UZcCm-OwdMInZLueO9L6blNkrFYTQMrFy141eY")
+SLEDGER_TOKEN = os.getenv("SLEDGER_TOKEN")
+TEST_TOKEN = os.getenv("TEST_TOKEN")
+
+bot.run(SLEDGER_TOKEN)
+#bot.run(TEST_TOKEN)
