@@ -1,15 +1,14 @@
 import discord
-from src.verification.acceptRuleView import acceptrules
 import json
 import os
 from config import bot
 from src.data.path import banned_users_file
+from src.verification.acceptRuleView import acceptrules
 
 
 class verifybutton(discord.ui.View):
     def __init__(self):
         super().__init__(timeout=None)
-        # Crear el archivo si no existe
         if not os.path.exists(banned_users_file):
             with open(banned_users_file, "w") as f:
                 json.dump([], f)
@@ -21,13 +20,11 @@ class verifybutton(discord.ui.View):
         custom_id="verifybutton",
     )
     async def verifybutton(
-        self, button: discord.Button, interaction: discord.ApplicationContext
+        self, button: discord.Button, interaction: discord.Interaction
     ):
-        # Leer la lista de usuarios baneados desde el archivo JSON
         with open(banned_users_file, "r") as f:
             banned_users = json.load(f)
 
-        # Verificar si el usuario está baneado
         if interaction.user.id in banned_users:
             await interaction.response.send_message(
                 "Sorry, you are banned and can't verify :c", ephemeral=True
@@ -35,7 +32,7 @@ class verifybutton(discord.ui.View):
             return
 
         log_channel = bot.get_channel(990591554827726879)
-        member = interaction.user  # Cambiado de interaction.author a interaction.user
+        member = interaction.user
         verified_role = discord.utils.get(member.guild.roles, id=947097501691936818)
         unverified_role = discord.utils.get(member.guild.roles, id=1125524962640408718)
 
@@ -56,7 +53,7 @@ class verifybutton(discord.ui.View):
             await accept_view.wait()
             if not accept_view.value:
                 await interaction.edit_original_response(
-                    content="Sorry, you need to accept the rules for verify!", view=None
+                    content="Sorry, you need to accept the rules to verify!", view=None
                 )
                 await log_channel.send(
                     f"{interaction.user.mention} rejected the server rules and has not been given the verified role, no change has been made"
