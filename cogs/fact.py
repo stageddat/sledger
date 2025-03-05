@@ -16,6 +16,8 @@ class fact(commands.Cog):
     @discord.slash_command(name="randomfact", description="Get random fact")
     async def randomfact(self, ctx):
         fact = get_randomfact()
+        if fact is None:
+            fact = "Could not fetch a random fact. Please try again later."
         randomfact_embed = discord.Embed(
             title="Random fact",
             description=f"{fact}",
@@ -27,6 +29,8 @@ class fact(commands.Cog):
     @discord.slash_command(name="fact", description="Get random fact")
     async def fact(self, ctx):
         fact = get_randomfact()
+        if fact is None:
+            fact = "Could not fetch a random fact. Please try again later."
         randomfact_embed = discord.Embed(
             title="Random fact",
             description=f"{fact}",
@@ -41,6 +45,8 @@ class fact(commands.Cog):
     @discord.slash_command(name="catfact", description="Get random cat fact 😺")
     async def catfact(self, ctx):
         catfact = get_randomcatfact()
+        if catfact is None:
+            catfact = "Could not fetch a cat fact. Please try again later."
         randomcatfact_embed = discord.Embed(
             title="Random cat fact 😺",
             description=f"{catfact}",
@@ -52,6 +58,12 @@ class fact(commands.Cog):
     @discord.slash_command(name="dogfact", description="Get random dog fact 🐶")
     async def dogfact(self, ctx):
         dogfact = get_randomdogfact()
+        if dogfact is None:
+            dogfact = "Could not fetch a dog fact. Trying a cat fact instead..."
+            dogfact = (
+                get_randomcatfact()
+                or "Could not fetch any fact. Please try again later."
+            )
         randomdogfact_embed = discord.Embed(
             title="Random dog fact 🐶",
             description=f"{dogfact}",
@@ -124,8 +136,11 @@ def get_randomdogfact():
         response = requests.get(url)
         response.raise_for_status()
         fact = response.json()
-        fact_text = fact["facts"][0].replace("`", "'")
-        return fact_text
+        if fact["facts"]:  # Check if the list is not empty
+            fact_text = fact["facts"][0].replace("`", "'")
+            return fact_text
+        else:
+            return None
     except requests.exceptions.RequestException as e:
         print(f"Can't get random dog facts.\nError:`{e}`")
         return None
@@ -159,6 +174,12 @@ async def dailyfact():
             fact_type = random.randint(1, 3)
             if fact_type == 1:
                 fact = get_randomfact()
+                if fact is None:
+                    fact = (
+                        get_randomcatfact()
+                        or get_randomdogfact()
+                        or "Could not fetch any fact."
+                    )
                 dailyfact_embed = discord.Embed(
                     title="Did you know? 🤔",
                     description=f"{fact}",
@@ -167,6 +188,12 @@ async def dailyfact():
 
             elif fact_type == 2:
                 fact = get_randomcatfact()
+                if fact is None:
+                    fact = (
+                        get_randomdogfact()
+                        or get_randomfact()
+                        or "Could not fetch any fact."
+                    )
                 dailyfact_embed = discord.Embed(
                     title="Did you know? 🐱",
                     description=f"{fact}",
@@ -174,6 +201,12 @@ async def dailyfact():
                 )
             else:
                 fact = get_randomdogfact()
+                if fact is None:
+                    fact = (
+                        get_randomcatfact()
+                        or get_randomfact()
+                        or "Could not fetch any fact."
+                    )
                 dailyfact_embed = discord.Embed(
                     title="Did you know? 🐶",
                     description=f"{fact}",
