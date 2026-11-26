@@ -1,4 +1,6 @@
 import './lib/setup';
+// Validate required env vars before logging in
+import './lib/config';
 
 import { LogLevel, SapphireClient } from '@sapphire/framework';
 import { GatewayIntentBits } from 'discord.js';
