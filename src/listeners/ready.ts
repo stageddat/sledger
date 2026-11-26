@@ -9,6 +9,7 @@ export class UserEvent extends Listener {
 	private readonly style = dev ? yellow : blue;
 
 	public override run() {
+		this.container.logger.info(`Logged in as ${this.container.client.user!.username}`);
 		this.printBanner();
 		this.printStoreDebugInformation();
 	}
