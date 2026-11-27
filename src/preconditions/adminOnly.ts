@@ -1,6 +1,6 @@
 import { AllFlowsPrecondition } from '@sapphire/framework';
-import { envParseArray } from '@skyra/env-utilities';
 import type { ChatInputCommandInteraction, ContextMenuCommandInteraction, Message, Snowflake } from 'discord.js';
+import { isBotAdmin } from '../lib/permissions';
 
 export class AdminOnlyPrecondition extends AllFlowsPrecondition {
 	public override chatInputRun(interaction: ChatInputCommandInteraction) {
@@ -16,7 +16,7 @@ export class AdminOnlyPrecondition extends AllFlowsPrecondition {
 	}
 
 	private checkAdmin(userId: Snowflake) {
-		return envParseArray('ADMIN_IDS', []).includes(userId) ? this.ok() : this.error({ message: 'You are not allowed to use this command.' });
+		return isBotAdmin(userId) ? this.ok() : this.error({ message: 'You are not allowed to use this command.' });
 	}
 }
 

@@ -1,2 +1,33 @@
 // Drizzle table definitions. After changing them, run `pnpm db:generate` to create a migration.
-export {};
+import { index, integer, pgTable, serial, text, timestamp } from 'drizzle-orm/pg-core';
+
+/** Counting game state, one row per counting channel (any number of channels, in any guild). */
+export const counter = pgTable(
+	'counter',
+	{
+		channelId: text('channel_id').primaryKey(),
+		guildId: text('guild_id').notNull(),
+		/** The number that has to be posted next. */
+		nextNumber: integer('next_number').notNull().default(0),
+		/** Who posted the last valid number (can't count twice in a row); null = anyone. */
+		lastUserId: text('last_user_id'),
+		createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow()
+	},
+	(table) => [index('counter_guild_id_idx').on(table.guildId)]
+);
+
+/** Every valid count, with the real author behind the webhook repost. */
+export const countLog = pgTable(
+	'count_log',
+	{
+		id: serial('id').primaryKey(),
+		guildId: text('guild_id').notNull(),
+		channelId: text('channel_id').notNull(),
+		number: integer('number').notNull(),
+		userId: text('user_id').notNull(),
+		/** ID of the webhook message; null if the repost failed. */
+		messageId: text('message_id').unique(),
+		createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow()
+	},
+	(table) => [index('count_log_channel_id_idx').on(table.channelId)]
+);
