@@ -1,11 +1,12 @@
 import { ApplyOptions } from '@sapphire/decorators';
-import { Listener, type StoreRegistryValue } from '@sapphire/framework';
+import { Events, Listener, type StoreRegistryValue } from '@sapphire/framework';
 import { blue, gray, green, magenta, magentaBright, white, yellow } from 'colorette';
 
 const dev = process.env.NODE_ENV !== 'production';
 
-@ApplyOptions<Listener.Options>({ once: true })
-export class UserEvent extends Listener {
+// Explicit event: the file name alone would listen to "ready", which discord.js renamed to "clientReady"
+@ApplyOptions<Listener.Options>({ event: Events.ClientReady, once: true })
+export class ReadyListener extends Listener<typeof Events.ClientReady> {
 	private readonly style = dev ? yellow : blue;
 
 	public override run() {
