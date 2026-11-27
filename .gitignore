@@ -1,7 +1,7 @@
 node_modules/
 dist/
 .idea/
-db/
+/db/
 
 # Env: src/.env is the committed template (empty values), real values go in *.local
 /.env

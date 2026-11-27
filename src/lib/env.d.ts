@@ -6,5 +6,6 @@ declare module '@skyra/env-utilities' {
 		/** Space-separated Discord user IDs allowed to run admin commands. */
 		ADMIN_IDS: ArrayString;
 		BOTS_CHANNEL_ID: string;
+		DATABASE_URL: string;
 	}
 }

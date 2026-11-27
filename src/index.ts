@@ -4,6 +4,7 @@ import './lib/config';
 
 import { LogLevel, SapphireClient } from '@sapphire/framework';
 import { GatewayIntentBits } from 'discord.js';
+import { connectDatabase } from './lib/db';
 
 const client = new SapphireClient({
 	defaultPrefix: '!',
@@ -17,6 +18,8 @@ const client = new SapphireClient({
 
 const main = async () => {
 	try {
+		await connectDatabase();
+
 		client.logger.info('Logging in');
 		await client.login();
 		client.logger.info('logged in');
