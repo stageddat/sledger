@@ -15,7 +15,9 @@ import {
 const requiredChannelPermissions = [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.EmbedLinks] as const;
 
 @ApplyOptions<Command.Options>({
-	description: 'Manage the daily fact announcement'
+	description: 'Manage the daily fact announcement',
+	// Bot admins (ADMIN_IDS) only, in every server, whatever their Discord permissions
+	preconditions: ['adminOnly']
 })
 export class DailyFactCommand extends Command {
 	public override registerApplicationCommands(registry: Command.Registry) {
@@ -24,7 +26,6 @@ export class DailyFactCommand extends Command {
 				.setName(this.name)
 				.setDescription(this.description)
 				.setContexts(InteractionContextType.Guild)
-				.setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
 				.addSubcommand((subcommand) =>
 					subcommand
 						.setName('set-channel')

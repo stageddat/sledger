@@ -13,7 +13,6 @@ import {
 	type TextChannel
 } from 'discord.js';
 import { addCounterChannel, getCounterOverview, removeCounterChannel, setNextNumber, type CounterSummary } from '../lib/counter';
-import { isBotAdmin } from '../lib/permissions';
 
 // Permissions the bot needs in a counting channel to delete messages and repost them via webhook
 const requiredChannelPermissions = [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ManageWebhooks] as const;
@@ -25,7 +24,9 @@ const accentColor = 0x5865f2;
 const formatNumber = (value: number) => value.toLocaleString('en-US');
 
 @ApplyOptions<Command.Options>({
-	description: 'Manage the counting channels'
+	description: 'Manage the counting channels',
+	// Bot admins (ADMIN_IDS) only, in every server, whatever their Discord permissions
+	preconditions: ['adminOnly']
 })
 export class CounterCommand extends Command {
 	public override registerApplicationCommands(registry: Command.Registry) {
@@ -34,8 +35,6 @@ export class CounterCommand extends Command {
 				.setName(this.name)
 				.setDescription(this.description)
 				.setContexts(InteractionContextType.Guild)
-				// Hidden from members without Manage Messages; admins can change it in Server Settings → Integrations
-				.setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
 				.addSubcommand((subcommand) =>
 					subcommand
 						.setName('add-channel')
@@ -71,7 +70,7 @@ export class CounterCommand extends Command {
 							option.setName('channel').setDescription('Counting channel (defaults to this one)').addChannelTypes(ChannelType.GuildText)
 						)
 				)
-				.addSubcommand((subcommand) => subcommand.setName('info').setDescription('Overview of every counting channel (bot admins only)'))
+				.addSubcommand((subcommand) => subcommand.setName('info').setDescription('Overview of every counting channel'))
 		);
 	}
 
@@ -123,8 +122,6 @@ export class CounterCommand extends Command {
 	}
 
 	private async info(interaction: Command.ChatInputCommandInteraction<'cached'>) {
-		if (!isBotAdmin(interaction.user.id)) return this.replyEphemeral(interaction, 'Only bot admins can see the counting overview.');
-
 		const overview = await getCounterOverview();
 		const view = buildOverview(overview, (guildId) => this.container.client.guilds.cache.get(guildId));
 
