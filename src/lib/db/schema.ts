@@ -1,5 +1,5 @@
 // Drizzle table definitions. After changing them, run `pnpm db:generate` to create a migration.
-import { index, integer, pgTable, serial, text, timestamp } from 'drizzle-orm/pg-core';
+import { date, index, integer, pgTable, serial, text, timestamp } from 'drizzle-orm/pg-core';
 
 /** Counting game state, one row per counting channel (any number of channels, in any guild). */
 export const counter = pgTable(
@@ -31,3 +31,15 @@ export const countLog = pgTable(
 	},
 	(table) => [index('count_log_channel_id_idx').on(table.channelId)]
 );
+
+/** Daily fact announcement, one per guild. */
+export const dailyFact = pgTable('daily_fact', {
+	guildId: text('guild_id').primaryKey(),
+	channelId: text('channel_id').notNull(),
+	/** Role pinged with each daily fact; null = no ping. */
+	roleId: text('role_id'),
+	/** Number shown in the next post ("Random Fact #N"). */
+	nextNumber: integer('next_number').notNull().default(1),
+	/** Local date (Europe/Madrid) of the last post, so a restart never posts twice in a day. */
+	lastSentOn: date('last_sent_on')
+});

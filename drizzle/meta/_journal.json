@@ -8,6 +8,13 @@
       "when": 1795790700538,
       "tag": "0000_counter",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795791411400,
+      "tag": "0001_daily_fact",
+      "breakpoints": true
     }
   ]
 }
