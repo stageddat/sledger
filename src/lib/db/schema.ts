@@ -1,5 +1,5 @@
 // Drizzle table definitions. After changing them, run `pnpm db:generate` to create a migration.
-import { date, index, integer, pgTable, serial, text, timestamp } from 'drizzle-orm/pg-core';
+import { date, index, integer, pgTable, primaryKey, serial, text, timestamp } from 'drizzle-orm/pg-core';
 
 /** Counting game state, one row per counting channel (any number of channels, in any guild). */
 export const counter = pgTable(
@@ -43,3 +43,27 @@ export const dailyFact = pgTable('daily_fact', {
 	/** Local date (Europe/Madrid) of the last post, so a restart never posts twice in a day. */
 	lastSentOn: date('last_sent_on')
 });
+
+/** Verification setup, one per guild. */
+export const verificationConfig = pgTable('verification_config', {
+	guildId: text('guild_id').primaryKey(),
+	/** Given when someone accepts the rules. */
+	verifiedRoleId: text('verified_role_id').notNull(),
+	/** Removed when someone verifies (and given back if they get banned); null = not used. */
+	unverifiedRoleId: text('unverified_role_id'),
+	/** Where verifications are logged; null = no log. */
+	logChannelId: text('log_channel_id')
+});
+
+/** People who can't verify in a guild. */
+export const verificationBan = pgTable(
+	'verification_ban',
+	{
+		guildId: text('guild_id').notNull(),
+		userId: text('user_id').notNull(),
+		reason: text('reason'),
+		bannedBy: text('banned_by').notNull(),
+		createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow()
+	},
+	(table) => [primaryKey({ columns: [table.guildId, table.userId] })]
+);

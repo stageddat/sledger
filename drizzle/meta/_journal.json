@@ -15,6 +15,13 @@
       "when": 1795791411400,
       "tag": "0001_daily_fact",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795798614829,
+      "tag": "0002_verification",
+      "breakpoints": true
     }
   ]
 }
