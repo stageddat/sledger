@@ -67,3 +67,16 @@ export const verificationBan = pgTable(
 	},
 	(table) => [primaryKey({ columns: [table.guildId, table.userId] })]
 );
+
+/** Welcome card for new members, one per guild. */
+export const welcomeConfig = pgTable('welcome_config', {
+	guildId: text('guild_id').primaryKey(),
+	/** Where the welcome card is posted. */
+	channelId: text('channel_id').notNull(),
+	/** Where problems (e.g. a DM that couldn't be sent) are logged; null = no log. */
+	logChannelId: text('log_channel_id'),
+	/** Roles given to everyone who joins (e.g. Unverified). */
+	joinRoleIds: text('join_role_ids').array().notNull().default([]),
+	/** Pinged in the log channel when the join roles couldn't be given; null = no ping. */
+	staffRoleId: text('staff_role_id')
+});

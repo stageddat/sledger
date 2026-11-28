@@ -6,13 +6,13 @@ import {
 	ButtonStyle,
 	DiscordAPIError,
 	EmbedBuilder,
-	PermissionFlagsBits,
 	RESTJSONErrorCodes,
 	type Guild,
 	type GuildMember,
 	type Snowflake
 } from 'discord.js';
 import { verificationBan, verificationConfig } from './db/schema';
+import { checkAssignableRoles } from './roles';
 
 export type VerificationConfig = typeof verificationConfig.$inferSelect;
 
@@ -67,22 +67,11 @@ export async function listVerificationBans(guildId: Snowflake) {
 // ---------- Roles ----------
 
 /**
- * Checks the bot can hand out the configured roles: it needs Manage Roles and a highest role above them
- * (Discord doesn't let a bot manage roles at or above its own).
+ * Checks the bot can hand out the verification roles.
  * @returns a problem to show the admin, or null if everything is fine
  */
 export function checkRoleSetup(guild: Guild, config: Pick<VerificationConfig, 'verifiedRoleId' | 'unverifiedRoleId'>) {
-	const me = guild.members.me!;
-	if (!me.permissions.has(PermissionFlagsBits.ManageRoles)) return 'I need the **Manage Roles** permission.';
-
-	for (const roleId of [config.verifiedRoleId, config.unverifiedRoleId]) {
-		if (!roleId) continue;
-		const role = guild.roles.cache.get(roleId);
-		if (!role) return `The role <@&${roleId}> doesn't exist anymore.`;
-		if (role.managed) return `${role} is managed by an integration and can't be given by bots.`;
-		if (role.comparePositionTo(me.roles.highest) >= 0) return `My highest role must be above ${role} in Server Settings → Roles.`;
-	}
-	return null;
+	return checkAssignableRoles(guild, [config.verifiedRoleId, config.unverifiedRoleId]);
 }
 
 /**
