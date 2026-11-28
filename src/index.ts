@@ -1,8 +1,8 @@
 import './lib/setup';
-import './lib/config';
 
 import { LogLevel, SapphireClient } from '@sapphire/framework';
 import { ActivityType, GatewayIntentBits } from 'discord.js';
+import { loadBotsChannels } from './lib/botsChannel';
 import { loadCounterChannels } from './lib/counter';
 import { connectDatabase } from './lib/db';
 
@@ -26,7 +26,7 @@ const client = new SapphireClient({
 const main = async () => {
 	try {
 		await connectDatabase();
-		await loadCounterChannels();
+		await Promise.all([loadCounterChannels(), loadBotsChannels()]);
 
 		client.logger.info('Logging in...');
 		await client.login();

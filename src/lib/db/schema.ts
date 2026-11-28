@@ -80,3 +80,9 @@ export const welcomeConfig = pgTable('welcome_config', {
 	/** Pinged in the log channel when the join roles couldn't be given; null = no ping. */
 	staffRoleId: text('staff_role_id')
 });
+
+/** Channel reserved for bot commands and bot output (human messages get deleted), one per guild. */
+export const botsChannel = pgTable('bots_channel', {
+	guildId: text('guild_id').primaryKey(),
+	channelId: text('channel_id').notNull().unique()
+});

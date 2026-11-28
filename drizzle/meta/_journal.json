@@ -29,6 +29,13 @@
       "when": 1795823752553,
       "tag": "0003_welcome",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795902873194,
+      "tag": "0004_bots_channel",
+      "breakpoints": true
     }
   ]
 }
