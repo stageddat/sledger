@@ -1,0 +1,10 @@
+# Only what the image build needs gets sent to Docker
+node_modules
+dist
+db
+.git
+.idea
+.env
+.env.*
+# Secrets: only the src/.env template goes into the image
+src/.env.*

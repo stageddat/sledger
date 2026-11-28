@@ -1,0 +1,17 @@
+# Production: the bot only. Postgres runs in its own compose on the server, reached through a shared network.
+#   docker compose up -d --build     build and (re)start
+#   docker compose logs -f           follow the logs
+services:
+  bot:
+    build: .
+    image: sledger
+    restart: unless-stopped
+    # Token, database and channel for production (gitignored)
+    env_file: src/.env.production
+    networks:
+      - postgres
+
+networks:
+  # Created by the Postgres compose; DATABASE_URL uses its service name as host, e.g. postgres://sledger:...@postgres:5432/sledger
+  postgres:
+    external: true

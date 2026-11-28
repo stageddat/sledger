@@ -38,4 +38,13 @@ const main = async () => {
 	}
 };
 
+// `docker stop` sends SIGTERM (Ctrl+C sends SIGINT): close the Discord connection cleanly instead of being killed
+for (const signal of ['SIGTERM', 'SIGINT'] as const) {
+	process.once(signal, async () => {
+		client.logger.info(`${signal} received, shutting down`);
+		await client.destroy();
+		process.exit(0);
+	});
+}
+
 void main();
