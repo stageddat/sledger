@@ -1,0 +1,18 @@
+# Production: the bot only. The image is built by GitHub Actions (.github/workflows/docker.yml);
+# Postgres runs in its own shared compose on the server, reached through the "postgres" network.
+#   docker compose pull && docker compose up -d     update to the latest image and (re)start
+#   docker compose logs -f                          follow the logs
+services:
+  bot:
+    image: ghcr.io/stageddat/sledger:latest
+    restart: unless-stopped
+    # Token, database and channel for production (gitignored)
+    env_file: src/.env.production
+    networks:
+      - postgres
+
+networks:
+  # Created by the shared Postgres compose. DATABASE_URL uses its service name as host:
+  # postgres://sledger:<password>@postgres:5432/sledger
+  postgres:
+    external: true
