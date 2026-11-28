@@ -6,6 +6,8 @@ services:
   bot:
     image: ghcr.io/stageddat/sledger:latest
     restart: unless-stopped
+    # The VPS has no swap: cap the bot (it idles around 65 MB)
+    mem_limit: 512m
     # Token, database and channel for production (gitignored)
     env_file: src/.env.production
     networks:
