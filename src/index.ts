@@ -1,9 +1,8 @@
 import './lib/setup';
-// Validate required env vars before logging in
 import './lib/config';
 
 import { LogLevel, SapphireClient } from '@sapphire/framework';
-import { GatewayIntentBits } from 'discord.js';
+import { ActivityType, GatewayIntentBits } from 'discord.js';
 import { loadCounterChannels } from './lib/counter';
 import { connectDatabase } from './lib/db';
 
@@ -20,7 +19,8 @@ const client = new SapphireClient({
 		GatewayIntentBits.GuildMembers,
 		GatewayIntentBits.MessageContent
 	],
-	loadMessageCommandListeners: true
+	loadMessageCommandListeners: true,
+	presence: { activities: [{ name: 'Tower Defense Simulator', type: ActivityType.Playing }] }
 });
 
 const main = async () => {
@@ -28,9 +28,9 @@ const main = async () => {
 		await connectDatabase();
 		await loadCounterChannels();
 
-		client.logger.info('Logging in');
+		client.logger.info('Logging in...');
 		await client.login();
-		client.logger.info('logged in');
+		client.logger.info('Logged in!');
 	} catch (error) {
 		client.logger.fatal(error);
 		await client.destroy();
