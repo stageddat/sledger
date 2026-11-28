@@ -8,3 +8,6 @@ dist/
 src/.env.development
 src/.env.production
 src/.env.*.local
+
+# Claude Code worktrees
+/.claude/worktrees/
