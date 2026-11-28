@@ -3,7 +3,8 @@ dist/
 .idea/
 /db/
 
-# Env: src/.env is the committed template (empty values), real values go in *.local
+# Env: src/.env is the committed template; the per-environment files hold real values and secrets
 /.env
-src/.env.local
+src/.env.development
+src/.env.production
 src/.env.*.local
